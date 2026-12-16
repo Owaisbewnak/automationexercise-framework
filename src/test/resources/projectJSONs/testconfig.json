@@ -1,0 +1,13 @@
+{
+  "browsers": ["chrome"],
+  "parallelsuites": "1",
+  "testsuites": [
+    {
+      "name": "Automation Exercise E2E Suite",
+      "runmode": "Yes",
+      "paralleltests": "No",
+      "testdatajsonfile": "testJSONData/e2eData.json",
+      "suitefilename": "suites/e2eSuite.json"
+    }
+  ]
+}

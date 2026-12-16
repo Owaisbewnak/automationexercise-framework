@@ -1,0 +1,23 @@
+{
+  "testcases": [
+    {
+      "parameternames": ["action"],
+      "executions": [
+        {
+          "runmode": "Yes",
+          "executionname": "E2E Purchase Flow",
+          "dataflag": "e2eflow",
+          "parametervalues": ["e2e"],
+          "methods": [
+            "doSignupAndLogin",
+            "addFirstProductToCart",
+            "verifyProductInCart",
+            "proceedToCheckout",
+            "placeOrderAndPay",
+            "verifyOrderPlaced"
+          ]
+        }
+      ]
+    }
+  ]
+}

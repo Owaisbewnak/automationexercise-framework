@@ -1,0 +1,16 @@
+{
+  "classdetails": [
+    {
+      "class": "testcasesautomationexercise.ManageSessionTest",
+      "methods": ["doSignupAndLogin"]
+    },
+    {
+      "class": "testcasesautomationexercise.ManageCartTest",
+      "methods": ["addFirstProductToCart", "verifyProductInCart", "proceedToCheckout"]
+    },
+    {
+      "class": "testcasesautomationexercise.ManageCheckoutTest",
+      "methods": ["placeOrderAndPay", "verifyOrderPlaced"]
+    }
+  ]
+}
