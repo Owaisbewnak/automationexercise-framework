@@ -33,6 +33,7 @@ public class Hooks {
             app.logInfo("Scenario passed: " + scenario.getName());
         }
         app.quitDriver();
+        try { Thread.sleep(2000); } catch (InterruptedException ignored) {}
         ApplicationKeywords.clear();
     }
 }

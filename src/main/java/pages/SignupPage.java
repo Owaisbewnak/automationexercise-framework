@@ -8,6 +8,17 @@ public class SignupPage extends BasePage {
         return "qa_" + UUID.randomUUID().toString().substring(0, 8) + "@example.com";
     }
 
+    public boolean isQueueFullPage() {
+        try {
+            String page = app.getDriver().getPageSource().toLowerCase();
+            return page.contains("queue full")
+                    || page.contains("under heavy load")
+                    || page.contains("too many people are accessing");
+        } catch (Exception e) {
+            return false;
+        }
+    }
+
     public void startSignup(String name, String email) {
         app.type("signupName_css", name);
         app.type("signupEmail_css", email);

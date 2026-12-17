@@ -31,13 +31,30 @@ public class LoginSteps {
 
     @When("I register a new user {string} with email and password {string}")
     public void registerNewUser(String name, String password) {
-        registeredEmail = signupPage.generateEmail();
-        homePage.goToLogin();
-        signupPage.startSignup(name, registeredEmail);
-        signupPage.completeSignupForm(name, registeredEmail, password);
-        app.validateElementDisplayed("accountCreated_xpath");
-        signupPage.clickContinue();
-        app.logInfo("Registered new user: " + registeredEmail);
+        int attempts = 0;
+        while (true) {
+            attempts++;
+            try {
+                registeredEmail = signupPage.generateEmail();
+                homePage.goToLogin();
+                signupPage.startSignup(name, registeredEmail);
+                signupPage.completeSignupForm(name, registeredEmail, password);
+                app.validateElementDisplayed("accountCreated_xpath");
+                signupPage.clickContinue();
+                app.logInfo("Registered new user: " + registeredEmail);
+                return;
+            } catch (Exception e) {
+                boolean queue = signupPage.isQueueFullPage();
+                if (attempts >= 3 || !queue) {
+                    throw e;
+                }
+                app.logInfo("Website queue full (heavy load). Waiting 10s and retrying signup (attempt "
+                        + attempts + ")...");
+                app.wait(10);
+                app.openURL("URL");
+                app.waitforWebPageToLoad();
+            }
+        }
     }
 
     @Then("I should be logged in")
